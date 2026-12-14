@@ -166,6 +166,7 @@ const en: Dictionary = {
     removeButton: "Remove",
     removeButtonAriaLabel: "Remove {city} from favorites",
     removeError: "Could not remove the favorite.",
+    pickSuggestion: "Pick a city from the suggestions list.",
   },
   history: {
     title: "History",
@@ -185,6 +186,7 @@ const en: Dictionary = {
     columnEmail: "Email",
     columnRole: "Role",
     columnCreated: "Joined",
+    columnActions: "Actions",
     roleAdmin: "Admin",
     roleUser: "User",
     deleteButton: "Delete",

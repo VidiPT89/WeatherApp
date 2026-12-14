@@ -160,6 +160,7 @@ export interface Dictionary {
     removeButton: string;
     removeButtonAriaLabel: string;
     removeError: string;
+    pickSuggestion: string;
   };
   history: {
     title: string;
@@ -179,6 +180,7 @@ export interface Dictionary {
     columnEmail: string;
     columnRole: string;
     columnCreated: string;
+    columnActions: string;
     roleAdmin: string;
     roleUser: string;
     deleteButton: string;

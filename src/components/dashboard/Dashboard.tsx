@@ -40,10 +40,16 @@ export function Dashboard() {
   const [marine, setMarine] = useState<MarineConditionsResponse | null>(null);
   const [insights, setInsights] = useState<WeatherInsightsResponse | null>(null);
   const [state, setState] = useState<LoadState>("idle");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Raw errors, translated at render time, so a language switch re-translates them without
+  // making the loaders depend on `dict` (which would refetch everything on every switch).
+  const [loadError, setLoadError] = useState<unknown>(null);
   const [isLocating, setIsLocating] = useState(false);
-  const [forecastError, setForecastError] = useState<string | null>(null);
+  const [forecastError, setForecastError] = useState<unknown>(null);
   const requestSequence = useRef(0);
+
+  function describeError(error: unknown): string {
+    return error instanceof ApiError ? translateApiError(dict, error) : dict.errors.WEATHER_LOAD_FAILED;
+  }
 
   const loadCity = useCallback(
     async (targetCity: string, targetUnits: Units, nearbyWeather?: WeatherResponse) => {
@@ -51,7 +57,7 @@ export function Dashboard() {
       const isCurrent = () => request === requestSequence.current;
       setIsLocating(false);
       setState("loading");
-      setErrorMessage(null);
+      setLoadError(null);
       setForecastError(null);
       setWeather(null);
       setForecast(null);
@@ -62,9 +68,7 @@ export function Dashboard() {
       void fetchForecast(targetCity, targetUnits).then((result) => {
         if (isCurrent()) setForecast(result);
       }).catch((error: unknown) => {
-        if (isCurrent()) setForecastError(
-          error instanceof ApiError ? translateApiError(dict, error) : dict.errors.WEATHER_LOAD_FAILED,
-        );
+        if (isCurrent()) setForecastError(error);
       });
       void fetchMarine(targetCity, targetUnits).then((result) => {
         if (isCurrent()) setMarine(result);
@@ -81,12 +85,10 @@ export function Dashboard() {
       } catch (error) {
         if (!isCurrent()) return;
         setState("error");
-        setErrorMessage(
-          error instanceof ApiError ? translateApiError(dict, error) : dict.errors.WEATHER_LOAD_FAILED,
-        );
+        setLoadError(error);
       }
     },
-    [dict],
+    [],
   );
 
   const loadNearby = useCallback(
@@ -125,10 +127,8 @@ export function Dashboard() {
       if (!isCurrent()) return;
       const initialCity = searchParams.get("city");
       if (initialCity) {
-        if (isCurrent()) {
-          setCity(initialCity);
-          void loadCity(initialCity, resolvedUnits);
-        }
+        setCity(initialCity);
+        void loadCity(initialCity, resolvedUnits);
         return;
       }
 
@@ -226,7 +226,7 @@ export function Dashboard() {
             role="alert"
             className="rounded-2xl border border-danger/30 bg-danger-bg p-8 text-center text-danger"
           >
-            {errorMessage}
+            {describeError(loadError)}
           </motion.p>
         )}
 
@@ -235,7 +235,7 @@ export function Dashboard() {
             <div className="grid gap-6 lg:grid-cols-2">
               <WeatherCard weather={weather} today={forecast?.daily[0]} />
               {forecast && <ForecastChart hourly={forecast.hourly} daily={forecast.daily} units={weather.units} />}
-              {forecastError && <p role="status" className="p-6 text-text-muted">{forecastError}</p>}
+              {forecastError != null && <p role="status" className="p-6 text-text-muted">{describeError(forecastError)}</p>}
             </div>
             {marine && <MarineConditionsCard marine={marine} />}
             {insights && <WeatherInsightsCard insights={insights} />}

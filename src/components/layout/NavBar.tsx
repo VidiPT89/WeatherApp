@@ -27,7 +27,9 @@ export function NavBar({ isAdmin, isLoggedIn }: Props) {
   ];
 
   async function handleLogout() {
-    await logout();
+    // Leave for the login page even if the backend call fails: the session cookies are what
+    // matter here, and staying put would look like the button did nothing.
+    await logout().catch(() => {});
     router.push("/login");
     router.refresh();
   }

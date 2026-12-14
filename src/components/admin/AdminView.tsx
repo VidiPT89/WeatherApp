@@ -5,6 +5,7 @@ import { translateApiError } from "@/i18n/errorMessage";
 import { interpolate } from "@/i18n/interpolate";
 import { useTranslations } from "@/i18n/LocaleProvider";
 import { ApiError, deleteAdminUser } from "@/lib/api";
+import { formatDate } from "@/lib/format";
 import type { UserResponse } from "@/types/weather";
 
 type Props = {
@@ -68,7 +69,7 @@ export function AdminView({ initialUsers, currentUserId, initialLoadError = fals
                 <th scope="col" className="px-4 py-3 font-medium">{dict.admin.columnRole}</th>
                 <th scope="col" className="px-4 py-3 font-medium">{dict.admin.columnCreated}</th>
                 <th scope="col" className="px-4 py-3 font-medium">
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{dict.admin.columnActions}</span>
                 </th>
               </tr>
             </thead>
@@ -86,7 +87,7 @@ export function AdminView({ initialUsers, currentUserId, initialLoadError = fals
                     </span>
                   </td>
                   <td className="px-4 py-3 text-text-muted">
-                    {new Date(user.createdAt).toLocaleDateString(locale)}
+                    {formatDate(user.createdAt, locale)}
                   </td>
                   <td className="px-4 py-3 text-right">
                     {user.id === currentUserId ? (

@@ -23,6 +23,7 @@ export function UnitToggle({ units, onChange }: Props) {
           key={option}
           type="button"
           onClick={() => onChange(option)}
+          aria-pressed={units === option}
           className={`relative rounded-md px-3 py-1 transition-colors ${
             units === option ? "text-accent-foreground" : "text-text-muted"
           }`}

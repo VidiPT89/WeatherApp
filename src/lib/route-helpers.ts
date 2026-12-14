@@ -26,15 +26,15 @@ function sessionKeptResponse(): NextResponse {
 /**
  * Runs `handler` with the current access token. If the backend rejects it as expired
  * (`UNAUTHENTICATED`), transparently refreshes once and retries before giving up — this is the
- * safety net for `/api/*` calls, which `proxy.ts`'s proactive refresh never reaches (its matcher
- * already lets `/api/*` requests through before any token logic runs).
+ * safety net for `/api/*` calls, which `proxy.ts`'s proactive refresh never reaches (it lets
+ * `/api/*` requests through before any token logic runs).
  */
 export async function withAuth(
   handler: (token: string) => Promise<NextResponse>
 ): Promise<NextResponse> {
   const token = await getToken();
   if (!token) {
-    return NextResponse.json({ message: "Not authenticated" }, { status: 401 });
+    return NextResponse.json({ message: "Not authenticated", errorCode: "UNAUTHENTICATED" }, { status: 401 });
   }
 
   try {

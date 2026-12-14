@@ -53,3 +53,7 @@ export function formatDateTime(isoDateTime: string, locale: Locale = "pt"): stri
     minute: "2-digit",
   });
 }
+
+export function formatDate(isoDateTime: string, locale: Locale = "pt"): string {
+  return new Date(isoDateTime).toLocaleDateString(INTL_LOCALE[locale]);
+}

@@ -32,7 +32,8 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (
-    pathname.startsWith("/api") ||
+    pathname === "/api" ||
+    pathname.startsWith("/api/") ||
     PUBLIC_EXACT_PATHS.includes(pathname) ||
     PUBLIC_PREFIX_PATHS.some((path) => pathname.startsWith(path))
   ) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { translateApiError } from "@/i18n/errorMessage";
@@ -111,16 +112,16 @@ export function AuthForm({ mode }: Props) {
         {mode === "login" ? (
           <>
             {dict.auth.noAccount}{" "}
-            <a href="/register" className="text-accent hover:underline">
+            <Link href="/register" className="text-accent hover:underline">
               {dict.auth.createOne}
-            </a>
+            </Link>
           </>
         ) : (
           <>
             {dict.auth.hasAccount}{" "}
-            <a href="/login" className="text-accent hover:underline">
+            <Link href="/login" className="text-accent hover:underline">
               {dict.auth.signIn}
-            </a>
+            </Link>
           </>
         )}
       </p>

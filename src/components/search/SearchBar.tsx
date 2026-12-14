@@ -30,7 +30,7 @@ export function SearchBar({ onSelectCity, isSearching }: Props) {
     // match for the bare name.
     const cityLabel = `${suggestion.name}, ${suggestion.country}`;
     setQuery(cityLabel);
-    close();
+    close(cityLabel);
     onSelectCity(cityLabel);
   }
 

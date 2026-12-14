@@ -53,7 +53,10 @@ export function FavoritesView({ initialFavorites, isLoggedIn }: Props) {
     if (!trimmed) return;
 
     const matched = suggestions.find((suggestion) => suggestion.name.toLowerCase() === trimmed.toLowerCase());
-    if (!matched) return;
+    if (!matched) {
+      setErrorMessage(dict.favorites.pickSuggestion);
+      return;
+    }
 
     close();
     // Includes the country so same-named cities elsewhere (e.g. Beja, Portugal vs. Beja,

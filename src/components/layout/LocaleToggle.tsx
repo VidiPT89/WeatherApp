@@ -9,10 +9,10 @@ const OPTIONS: { value: Locale; label: string }[] = [
 ];
 
 export function LocaleToggle() {
-  const { locale, setLocale } = useTranslations();
+  const { dict, locale, setLocale } = useTranslations();
 
   return (
-    <div className="flex gap-0.5 rounded-full border border-border bg-surface-muted p-0.5 text-xs font-medium" role="group" aria-label="Idioma">
+    <div className="flex gap-0.5 rounded-full border border-border bg-surface-muted p-0.5 text-xs font-medium" role="group" aria-label={dict.settings.languageTitle}>
       {OPTIONS.map((option) => (
         <button
           key={option.value}

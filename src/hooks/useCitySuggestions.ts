@@ -19,6 +19,9 @@ export function useCitySuggestions(query: string) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const debouncedQuery = useDebouncedValue(query, DEBOUNCE_MS);
+  // The text a pick or submit settled on. Its debounced search still runs (so the list is ready
+  // if the user focuses the field again) but must not pop the list back open.
+  const settledQueryRef = useRef<string | null>(null);
 
   const isQueryLongEnough = debouncedQuery.trim().length >= MIN_QUERY_LENGTH;
 
@@ -32,7 +35,7 @@ export function useCitySuggestions(query: string) {
       .then((result) => {
         if (!isCancelled) {
           setSuggestions(result.results);
-          setIsOpen(true);
+          setIsOpen(debouncedQuery !== settledQueryRef.current);
         }
       })
       .catch(() => {
@@ -58,7 +61,9 @@ export function useCitySuggestions(query: string) {
     if (suggestions.length > 0) setIsOpen(true);
   }
 
-  function close() {
+  /** Closes the list; `settledQuery` is the text the input now holds (defaults to the query). */
+  function close(settledQuery: string = query) {
+    settledQueryRef.current = settledQuery;
     setIsOpen(false);
   }
 

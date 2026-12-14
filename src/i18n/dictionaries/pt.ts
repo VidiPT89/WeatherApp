@@ -166,6 +166,7 @@ const pt: Dictionary = {
     removeButton: "Remover",
     removeButtonAriaLabel: "Remover {city} dos favoritos",
     removeError: "Não foi possível remover o favorito.",
+    pickSuggestion: "Escolhe uma cidade da lista de sugestões.",
   },
   history: {
     title: "Histórico",
@@ -185,6 +186,7 @@ const pt: Dictionary = {
     columnEmail: "Email",
     columnRole: "Papel",
     columnCreated: "Registo",
+    columnActions: "Ações",
     roleAdmin: "Admin",
     roleUser: "Utilizador",
     deleteButton: "Eliminar",

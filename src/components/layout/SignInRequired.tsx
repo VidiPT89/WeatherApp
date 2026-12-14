@@ -7,8 +7,8 @@ type Props = {
   message: string;
 };
 
-/** Shown in place of Favorites/History/Settings content for a guest (not signed in) user, since
- * those are the only features still gated behind an account -- weather lookup itself is anonymous. */
+/** Shown in place of Favorites/History content for a guest (not signed in) user -- weather lookup
+ * itself is anonymous. Settings gates only its units section, with its own inline prompt. */
 export function SignInRequired({ message }: Props) {
   const { dict } = useTranslations();
 
